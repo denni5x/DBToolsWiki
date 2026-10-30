@@ -8,7 +8,7 @@
 
 &#x20;&#x20;
 
-An [Axiom](https://modrinth.com/mod/axiom) add-on for Minecraft: twelve world-building tools, a node editor, bulk blueprint editing, and file conversion.
+An [Axiom](https://modrinth.com/mod/axiom) add-on for Minecraft: thirteen world-building tools, a node editor, bulk blueprint editing, and file conversion.
 
 ## Start here
 
@@ -35,6 +35,7 @@ In toolbar order. Select one and it takes your clicks.
 | [Slab Brush](tools/slab-brush.md)   | Smooth terraced terrain into slabs and stairs                      |
 | [Biome Brush](tools/biome-brush.md) | Paint an area, stack layers of blocks and objects on it            |
 | [River](tools/river-tool.md)        | Carve a watercourse along a drawn path, banks and scatter included |
+| [Erosion](tools/erosion.md)         | Run water over sculpted terrain and let it cut the detail          |
 
 ## 2. Windows - the DBTools menu
 

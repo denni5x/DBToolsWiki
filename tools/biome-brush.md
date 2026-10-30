@@ -189,3 +189,4 @@ No Minecraft keybinding of its own, and no number key - select it from Axiom's t
 - [Concepts → Coverage, not opacity](../concepts.md#coverage-not-opacity)
 - [Concepts → Layers](../concepts.md#layers) - terrain vs object layers side by side
 - [River](river-tool.md) - moving the surface rather than dressing it, and the same scatter
+- [Erosion](erosion.md) - the same painted mask and scatter, applied to running water

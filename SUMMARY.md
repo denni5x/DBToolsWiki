@@ -18,6 +18,7 @@
 * [Slab Brush](tools/slab-brush.md)
 * [Biome Brush](tools/biome-brush.md)
 * [River](tools/river-tool.md)
+* [Erosion](tools/erosion.md)
 
 ## Windows
 

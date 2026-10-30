@@ -20,9 +20,10 @@ In an object layer a blueprint is stored as **path + name + weight**, not embedd
 
 ### Column mask
 
-The area you paint with the Biome Brush. It is called a *column* mask because it is keyed by
-(x, z): each painted position records the surface Y the stroke actually reached, and the
-biome is applied there.
+The area you paint with the Biome Brush, and the [water source](#water-source) you paint with
+the Erosion tool. It is called a *column* mask because it is keyed by (x, z): each painted
+position records the surface Y the stroke actually reached, and the layers or the droplets start
+there.
 
 It is **selection state, not definition** - it is deliberately left out of presets, and
 clearing it throws away where you were working, not what you had built.
@@ -51,8 +52,10 @@ preview as they always did.
 
 ### Instant Apply
 
-A Biome Brush option: commit each stroke as soon as you release the button, instead of painting
-a [column mask](#column-mask) to preview and pressing Enter.
+A Biome Brush and Erosion tool option: commit each stroke as soon as you release the button,
+instead of painting a [column mask](#column-mask) to preview and pressing Enter. The Erosion
+tool waits for its simulation to finish before committing, so it never writes the partial result
+that was on screen.
 
 Under Instant Apply there is no standing mask, so Undo means Axiom's undo and takes the
 committed blocks back.
@@ -125,3 +128,12 @@ for, letting the rest reach the game.
 
 DBTools registers exactly one real Minecraft keybinding: Toggle Fly Speed, unbound by default.
 See [Keys](concepts.md#keys).
+
+### Water source
+
+The columns the Erosion tool's brush paints. They are where the rain falls, not the area that
+erodes. Water runs downhill out of the stroke, so the result appears below it, as far as
+`Channel Reach` allows. The stroke for an eroded hillside is therefore the ridge along its top.
+
+It is a [column mask](#column-mask), so it is selection state. It survives strokes, it is not
+stored in a [preset](#preset), and Enter clears it.
