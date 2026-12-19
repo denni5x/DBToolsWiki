@@ -1,82 +1,43 @@
 # Prototype
 
-Block out massing from blueprints before committing detail.
+Block out houses and towers as quick placeholders, so you can judge the layout before
+detailing anything. Shortcut: `9`.
 
-## What it's for
+## Quick start
 
-Deciding where things go before deciding what they look like. The tool generates
-**placeholder structures** - towers, houses, modular houses, bridges, fences, build assets —
-from your blueprints, so you can lay out a settlement's volumes and silhouettes and judge the
-composition before building anything properly.
+1. Pick a `Mode`: House, Tower, Asset or Modular House.
+2. Right-click to place a structure, then drag its gizmos to size it.
+3. Click a structure to select it. Its own settings appear under `Object`.
+4. Keep placing until the layout works, then press `Enter`.
 
-It is the only tool here aimed at the stage *before* detailing, which is why it has a
-clipboard of its own and gizmos rather than a brush.
+**Asset** mode places a blueprint instead. Pick one from the theme's list, or use
+`Load Blueprint`.
 
-## The loop
+## Settings
 
-1. **`Load from Blueprint Browser`** to give the tool the parts it will assemble from.
-2. **Pick a mode** under `Modes` - tower, house, modular house, bridge, fence, build asset.
-3. **Drag out the structure** in the world, with `Display Gizmos` on so the handles are
-   visible.
-4. **Adjust** under `Object Settings` - each mode has its own, and a `Theme` with `Default` and
-   `Variant` options.
-5. **`Enter`** to commit, or keep going and build up the massing.
+| Setting | What it does |
+|---|---|
+| `Opacity` | Draws the blockout see-through, so terrain and neighbours stay visible. |
+| `Gizmos` | Shows or hides the handles. Hide them to look at the result. |
+| `Hollow` | Builds shells instead of solid volumes. Much cheaper. |
+| `Texturing` | Mixes blocks with noise instead of one flat material. |
+| `Object` | Settings for the selected structure (height, roof, wall patterns…). They change with the mode. |
 
-`Clear Prototype Clipboard` resets the tool's own clipboard.
+## Tips
 
-## The three knobs that matter
-
-### `Render Opacity`
-
-Draws the prototype semi-transparent. This is the control that makes the tool work as a
-*blockout*: at partial opacity you read the massing and the sight lines rather than the
-blocks, and you can see the terrain and neighbouring structures through it.
-
-Push it down while composing, back up when judging a specific structure.
-
-### `Display Gizmos`
-
-Shows the drag handles. On while you are shaping something; off when you want to look at the
-result without handles in the way. Toggling this is the fastest way to evaluate what you have
-without committing.
-
-### `Auto Texturing` (with `Hollow All`)
-
-`Auto Texturing` assigns blocks to the generated structure from the theme rather than leaving
-it a single material - the difference between a grey mass and something you can judge as a
-building.
-
-`Hollow All` makes the generated volumes shells rather than solids, which both reads better
-and costs far fewer blocks.
-
-## Gotchas
-
-- **Prototypes are real blocks once committed.** Nothing stays a placeholder - `Enter` writes
-  actual blocks. The workflow expects you to delete the blockout and build properly, or
-  overwrite it in place.
-- **`Hollow All` off on a large tower is a lot of blocks.** A solid volume is filled
-  completely; the blockout stage rarely needs that.
-- **Each mode has its own `Object Settings`.** Switching mode changes the entire lower panel,
-  so settings you tuned for a tower do not carry to a bridge.
-- **It has its own clipboard**, separate from Axiom's. `Clear Prototype Clipboard` affects the
-  tool's, not Axiom's, and copying in Axiom does not populate this one - use
-  `Load from Blueprint Browser`.
-- **`Use Relative Position`** keeps each part's stored offset, which matters when the
-  blueprints you loaded were authored as a matched set.
+- `Enter` writes real blocks. Delete or build over the blockout afterwards.
+- `Copy` and `Paste` duplicate the selected structure. They don't touch Axiom's clipboard.
 
 ## Keys
 
-The busiest tool in DBTools for key actions.
-
-| Action | What it does |
+| Key | What it does |
 |---|---|
-| `Left mouse` / `Right mouse` | Drag out and position structures |
-| `North` / `South` / `East` / `West` / `Up` / `Down` | Nudge the placement |
+| `Right mouse` | Place a structure |
+| `Left mouse` | Select, drag gizmos |
+| `Scroll` | Nudge the asset in Asset mode |
+| `Delete` / `Cut` | Remove the selected structure |
 | `Rotate Placement` / `Flip Placement` | Reorient |
-| `Scroll` | Adjust the current handle |
-| `Copy` / `Paste` | The tool's own prototype clipboard |
+| `Copy` / `Paste` | Duplicate the selected structure |
 | `Undo` / `Redo` | Step through prototype edits |
 | `Enter` | Commit |
-| `Escape` | Cancel the placement |
-
-It is also the only tool with a number key of its own: **`9`** selects it.
+| `Escape` | Deselect |

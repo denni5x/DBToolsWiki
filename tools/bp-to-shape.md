@@ -1,73 +1,37 @@
 # BP→Shape
 
-Scatter blueprints around a shape, by count.
+Place blueprints evenly around a shape: pillars in a ring, torches around a plaza, lanterns up a
+spiral.
 
-## What it's for
+## Quick start
 
-Regular arrangements: pillars around a circular hall, torches around a plaza, standing stones
-in a ring, a spiral of lanterns up a tower.
+1. Add blueprints with `Add` or `Add Clipboard`.
+2. Right-click a block to set the centre.
+3. Pick a `Type` and set `Size`.
+4. Pick a placement `Mode` and set the distance or count.
+5. `Paste (Enter)`.
 
-The difference from [BP→Path](bp-to-path.md) is how you specify density. A path takes a
-`Distance` and fits as many as will fit; a shape takes a **`Blueprint Count`** and spaces them
-evenly. When the requirement is "twelve pillars, evenly spaced", this is the tool.
+## Settings
 
-## The loop
-
-1. **Add your blueprints** - `Add Blueprint` or `Add Clipboard`.
-2. **Pick a shape**: disk, plane, regular polygon, superellipse, or Archimedean spiral.
-3. **Size it** - `Size X` / `Size Z`, or `Size` with `Unlock XZ Size` off for a uniform shape.
-4. **Set `Blueprint Count`** and check `Total Count`.
-5. **Decide on `Orient To Shape`** and `Place on Corners`.
-6. **`Paste Blueprints`.**
-
-## The three knobs that matter
-
-### `Blueprint Count` (and `Total Count`)
-
-How many placements, distributed evenly around the shape. `Total Count` reports what you will
-actually get, which is not always the number you typed - corners and shape closure affect it.
-Read `Total Count` before pasting.
-
-### Shape type
-
-Five shapes, and the choice does more work than it looks like:
-
-| Shape | Use |
+| Setting | What it does |
 |---|---|
-| Disk | A ring - the common case |
-| Plane | A rectangular boundary |
-| Regular polygon | A ring with flat sides, for architecture that should read as built |
-| Superellipse | Between a circle and a rectangle - rounded-corner plazas |
-| Archimedean spiral | The only open shape here; everything else closes |
+| `Type` | Disk, Plane, Regular Polygon, Superellipse or Archimedean Spiral. The spiral is the only open shape. |
+| `Unlock XZ` | Separate `Size X` and `Size Z`, for ovals and rectangles. |
+| `Rotation` | Turns the whole shape. |
+| `Mode` | **Distance Based**: a fixed gap. **Count Based**: exactly `Count`, evenly spaced. **Corners + Edges** (shapes with corners): `Total` placements, one on each corner first. |
+| `Orient` | Turns each blueprint to face along the shape. `Free Rotation` uses the exact angle instead of 90° steps. |
+| `Extend to Ground` | Stretches each blueprint down to the ground. |
+| Chance per blueprint | With several blueprints, how often each is picked. |
 
-### `Place on Corners`
+## Tips
 
-On an angular shape, forces a placement at each vertex. This is the difference between a
-polygon that reads as deliberate and one that looks like a circle someone got wrong - the
-corners are the shape's defining feature, and even spacing alone will not land on them.
-
-Irrelevant for a disk.
-
-## Gotchas
-
-- **The spiral does not close**, so counts behave differently on it: there is no wrap-around,
-  and the last placement is at the outer end rather than adjacent to the first.
-- **`Total Count` is the truth.** `Blueprint Count` is a request; corner placement and shape
-  closure adjust it.
-- **Several blueprints alternate rather than randomise**, same as BP→Path - on a twelve-point
-  ring with three blueprints you get a visible 3-fold pattern. That is often exactly what you
-  want for architecture, and exactly what you do not want for rocks.
-- **`Size` is the shape's extent, not the assets'.** Twelve large pillars on a small radius
-  will interpenetrate; the tool does not check.
-- **`Orient To Shape` turns assets to face the shape**, which for an inward-facing ring is
-  right and for a row of identical rocks is wasted. `Unlock Rotation` is there for the cases
-  the combined controls cannot express.
+- The tool doesn't check that blueprints fit. Twelve big pillars on a small disk will overlap.
 
 ## Keys
 
-| Action | What it does |
+| Key | What it does |
 |---|---|
-| `Right mouse` | Begin / position the shape |
-| `Enter` | Paste the blueprints |
-| `Escape` | Cancel the shape placement |
-| `Delete` | Clear the placement |
+| `Right mouse` | Set the centre |
+| `Enter` | Paste |
+| `Delete` | Clear the shape |
+| `Escape` | Cancel |

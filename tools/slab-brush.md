@@ -1,72 +1,36 @@
 # Slab Brush
 
-Smooth terraced terrain into slabs and stairs.
+Paint over stepped terrain to smooth it with slabs, stairs and trapdoors.
 
-## What it's for
+## Quick start
 
-The staircase problem. Terrain sculpted at block resolution comes out in one-block steps, and
-at a shallow gradient those steps read as terracing rather than as a slope. This brush paints
-over them with half-height blocks so the gradient reads smoothly.
+1. Shape your terrain first. This is a finishing brush.
+2. Pick a `Mode` and `Width`.
+3. Right-click and paint along the steps. Strokes apply immediately, with no preview or
+   `Enter`.
 
-It is a finishing tool: shape the terrain first, then brush the steps out.
+## Settings
 
-## The loop
-
-1. **Set `Edge Mode`** and `Width`.
-2. **Brush along the steps** with right mouse.
-3. **Keep brushing.** There is no commit step - strokes apply as you make them.
-
-## The three knobs that matter
-
-### `Edge Mode`
-
-Three ways to resolve a step, and the choice changes the terrain's height:
-
-| Mode | What it does |
+| Setting | What it does |
 |---|---|
-| `Shave high edge` | Replaces the higher edge block with a bottom slab - lowers the step |
-| `Raise low edge` | Adds a bottom slab on top of the lower neighbour - raises it |
-| `Both (smoothest)` | Both of the above |
+| `Mode` | **Shave high edge** cuts the step down. **Raise low edge** builds it up. **Both (smoothest)** meets halfway. |
+| `Width` | How many blocks back from each step get smoothed. 1 gives a bevel; more gives a gentle bank. |
+| `Trapdoors` | Adds up to 4 rows of trapdoors past the slabs, so the slope eases down in smaller steps. |
+| `Tops` / `Undersides` | Smooths the top of the terrain, the underside of overhangs (with top slabs and upside-down stairs), or both. |
+| `Stairs` | Uses a stair instead of a slab on the innermost row, so the slope keeps more of its volume. |
 
-`Both (smoothest)` gives the best gradient and is the default choice. The other two exist for
-when the terrain's height must be preserved in one direction - shaving only, to avoid raising
-ground against a wall, or raising only, to avoid cutting into a path.
+Slabs, stairs and trapdoors are matched in colour to the block they replace. Axiom's mask and
+selection limit what the brush changes.
 
-### `Width`
+## Tips
 
-How many blocks back from a step get smoothed. At 1 you get a single bevelled edge; raise it
-and the bevel widens into a shelf, with the taper on the innermost row.
-
-This is the control that turns a sharp terrace into a gentle bank. On terrain too steep to fit
-the full width, the taper falls on the last row of the run it does have, so a short run gets a
-stair rather than slabs alone.
-
-### `Use Stairs`
-
-With stairs on, where a step runs one way the high edge becomes a **stair** instead of a slab,
-keeping the block full height on its inner side. A block that drops away on opposite sides
-still gets a slab, since no stair fits.
-
-The practical difference is that stairs preserve the terrain's mass where slabs cut it away, so
-a stepped slope keeps its volume.
-
-## Gotchas
-
-- **No preview and no Enter.** Unlike most DBTools tools, strokes apply immediately. Undo is
-  Axiom's undo.
-- **It needs steps to work with.** On smooth or flat terrain there is nothing to detect and the
-  brush does nothing. On a cliff face, steps are too tall for half-blocks to bridge.
-- **Step detection is per block, not per edge.** So a bevel wider than one block resolves the
-  same way at a corner regardless of which edge the brush reached first - earlier behaviour
-  depended on stroke direction.
-- **`Shave` and `Raise` change terrain height.** On a path or a foundation that has to stay at
-  its level, pick the mode that moves blocks the direction you can afford.
-- **Slabs and stairs are not full blocks.** Anything that later tests for a solid surface —
-  mob spawning, some redstone, pathing - behaves differently on smoothed terrain.
+- Nothing happens on flat ground or on cliffs. The brush needs one-block steps to work on.
+- Use Shave or Raise only when a path or foundation must keep its height.
 
 ## Keys
 
-| Action | What it does |
+| Key | What it does |
 |---|---|
-| `Right mouse` | Brush a stroke |
-| `Escape` | Cancel the stroke in progress |
+| `Right mouse` | Paint |
+| `Escape` | Cancel the current stroke |
+| `Undo` | Axiom's undo |

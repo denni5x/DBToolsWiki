@@ -1,81 +1,53 @@
 # Node Editor
 
-A node graph for terrain, biomes and blueprint placement.
+Build terrain, biomes and blueprint placement as a node graph. Change one node and everything
+after it updates. Open it from **DBTools → Node Editor**. Opening it deselects your Axiom tool.
 
-Opens from **main menu bar → DBTools → Node Editor**. It is the one
-[menu-bar window](../concepts.md#three-surfaces) that behaves a little like a tool: opening it
-**deselects Axiom's active tool**, so the editor's keybinds and clicks do not overlap a tool's.
+## Quick start
 
-## What it does
+1. Add nodes and connect their pins. Pin shapes show what kind of data they carry.
+2. Click a node to edit it in the parameters panel on the right.
+3. Connect the last node to `Output`.
+4. **File → Save** (`Ctrl+S`) to keep the graph under a name. **File → Load** opens it again.
 
-The tools elsewhere in DBTools each do one thing to the world directly. The Node Editor is for
-composing those operations: noise drives a mask, the mask narrows a biome, the biome applies to
-a region, and the result goes to an output. Change one node's parameter and everything
-downstream follows.
+To develop against a real build, start from `Selection` (press `Capture`). To work safely away
+from your world, use `Test Terrain`.
 
-It earns its keep in two situations: when a result needs more than one operation stacked, and
-when you want to develop that stack **without touching the world** - `Test Terrain` exists
-precisely so you can tune layers against a synthetic surface before pointing them at a build.
-
-## The workflow
-
-1. **Open it** from the menu bar. Axiom's active tool is deselected.
-2. **Add nodes** and wire them together. Pins are typed, and mask pins have their own colour in
-   the graph so a mask connection is distinguishable at a glance.
-3. **Select a node** to see its settings in the parameters sidebar, docked to the right of the
-   canvas and on by default. Double-clicking a node also opens its parameters.
-4. **Tidy as you go** - `Group Selection` wraps the selected nodes in a titled box,
-   `Zoom to Fit` and `Focus Selection` navigate a graph too big for the screen.
-5. **Wire to `Output`** and the graph produces its result.
-
-## The nodes
-
-Fourteen nodes, in four categories.
+## Nodes
 
 | Category | Nodes |
 |---|---|
-| Start | `BlockPos`, `Noise` |
-| Generation | `Blueprint`, `Shape`, `Test Terrain`, `Tree` |
-| Transform | `Biome`, `Colorize`, `Combine`, `Displace`, `Mask`, `Mask From Noise`, `Offset`, `Position Offset` |
+| Start | `Block Position`, `Selection`, `Noise`, `Displacement Map` |
+| Generation | `Shape`, `Tree`, `Blueprint`, `Test Terrain` |
+| Transform | `Biome`, `Mask From Noise`, `Offset Region`, `Displace`, `Surface Displace`, `Offset Position`, `Combine Region`, `Colorize`, `Mask` |
 | End | `Output` |
 
-### The three worth knowing first
+### Worth knowing
 
-**`Test Terrain`** is a synthetic slab with a noise-driven surface. It is scaffolding: build
-your biome layers against it, confirm they behave, then swap in real geometry. Developing
-layers directly against a build means committing and undoing repeatedly.
+| Node | What it does |
+|---|---|
+| `Selection` | Copies Axiom's selection into the graph. `Solid Only` skips plants and water. |
+| `Surface Displace` | Pushes a surface in or out along its own direction, so it also works on cliffs and overhangs. `Mode` is Grow, Melt or Both. `Edge Mask` keeps cracks sharp, and `Shapes` finishes with colour-matched slabs and stairs. |
+| `Displacement Map` | Tiles a grayscale image (PNG or JPG, 16-bit kept) over a surface. Gray leaves it unchanged, light pushes out, dark pushes in. Set `Black` and `White` strength separately. `Voronoi Crack` adds cell-edge cracks. |
+| `Biome` | Applies a [Biome Brush](../tools/biome-brush.md) stack to a region. It shows the stack's masks but doesn't apply them. |
+| `Mask From Noise` | Turns noise into a mask. Close `Low` and `High` together for a hard edge, or spread them for a soft one. |
+| `Test Terrain` | A noise surface to tune against before using a real build. |
 
-**`Biome`** applies a biome definition - the same layer stacks the
-[Biome Brush](../tools/biome-brush.md) uses - to its input region. This is how a tuned biome
-gets reused without painting it by hand.
+A simple start: `Selection` → `Surface Displace` (with a `Displacement Map` plugged in) →
+`Output`.
 
-**`Mask From Noise`** turns a noise pattern into a [column mask](../glossary.md#column-mask)
-through a `Low`/`High` window. The window covers both jobs at once: bring `Low` and `High`
-together for a hard threshold, spread them apart for a falloff.
+## Menus
 
-## The options that matter
+| Menu | Contains |
+|---|---|
+| **File** | New, Load, Save, Save As |
+| **Edit** | Select All, Copy/Paste (`Ctrl+C` / `Ctrl+V`), Add Group, Group Selection |
+| **View** | Fit All, Focus Selection, Sidebar, Parameters, Keep Previews |
 
-**The parameters sidebar** (toggled from the toolbar, on by default) shows the selected node's
-settings beside the canvas. Before 2.4.0 this needed a double-click per node, which made
-comparing two nodes' settings tedious.
+To switch window layouts automatically when the editor opens and closes, see
+[Layouts and Styles](layouts-and-styles.md).
 
-**Groups** are titled boxes around a selection. On a graph of any size they are the difference
-between a diagram and a tangle.
+## Tips
 
-**Copy and paste** (`Ctrl+C` / `Ctrl+V`) duplicate a selection; repeated pastes cascade rather
-than stacking, and preserve the cluster's internal layout. This is the fast way to build a
-graph with three near-identical branches.
-
-## Gotchas
-
-- **The `Biome` node reports masks rather than applying them.** Both a biome's own mask and its
-  layers' masks are *stated* in the node, not evaluated. Its surfaces come from a region rather
-  than the world, and a mask has nothing to test against there. If you need masks to actually
-  apply, paint with the [Biome Brush](../tools/biome-brush.md).
-- **Opening the editor deselects your Axiom tool.** Deliberate, so clicks and keybinds do not
-  collide - but it means closing the editor leaves you with no tool selected.
-- **`Test Terrain` is not your world.** Layers tuned against it will behave the same way, but
-  its surface is synthetic noise: it has no cliffs, no overhangs and no water edge, so a
-  slope-masked layer looks better there than it will on real terrain.
-- **Delete removes the selected nodes.** There is no graph-level undo, so a deleted cluster is
-  rebuilt by hand - `Ctrl+C` before experimenting on something you care about.
+- Deleting nodes can't be undone. Copy or save before big changes.
+- Closing the editor leaves you with no Axiom tool selected.
